@@ -25,7 +25,7 @@ dependency.**
 | Mod | What it gets | Without it |
 | --- | --- | --- |
 | **Waystones** | The Waystone Beam | Beam disabled, logged, nothing registered. Mod still loads. |
-| **Polymorph** | Recipe selector compatibility (`PolymorphCompat`) | Selector works on vanilla containers only. |
+| **Polymorph** | This mod **suppresses its own selector** where Polymorph's appears (`PolymorphCompat`) | Polymorph's own selector is used instead — no duplicate button. |
 | **Tom's Storage** | Crafting Terminal support (`TomsStorageRecipeSelectorAdapter`, `MixinCraftingTerminalBlockEntity`) | Selector does not appear in Tom's Storage terminals. |
 
 The mod logs what it found at client setup, for example:
@@ -53,7 +53,8 @@ Storage crafting terminals** via an explicit adapter.
 
 A mod with a **bespoke crafting GUI** that the mod has no integration for will not show the selector.
 That is a coverage limit, not a bug — the mods with custom crafting UIs each do it differently, and
-integrating them is per-mod work. `Polymorph` is handled because it changes recipe resolution wholesale.
+integrating them is per-mod work. `Polymorph` is the opposite case: it ships its own selector, so this
+mod deliberately gets out of the way there rather than adding a second button.
 
 If you find one worth supporting, that is the shape of the work: an adapter that exposes the container's
 recipe lookup and the result slot.

@@ -39,15 +39,15 @@ enabled = false
 ## Integrations
 
 Recipe conflicts are hard to detect generically, because mods disagree about what "the same
-ingredients" means. This mod therefore integrates with the mods that handle crafting differently:
+ingredients" means. This mod therefore handles two mods specially:
 
-| Mod | Integration |
+| Mod | Behaviour |
 | --- | --- |
-| **Polymorph** | Compatibility shim — Polymorph changes crafting recipes wholesale, so the mod's own `PolymorphCompat` bridges it. |
-| **Tom's Storage** | Compatibility shim — `TomsStorageRecipeSelectorAdapter` handles its crafting containers, which are not vanilla crafting menus. |
+| **Polymorph** | **Steps aside.** Polymorph ships **its own** recipe-conflict selector for vanilla crafting screens, so this mod suppresses its duplicate overlay there — otherwise you would get **two competing buttons over the same result slot**. |
+| **Tom's Storage** | **Adds coverage.** `TomsStorageRecipeSelectorAdapter` plus `MixinCraftingTerminalBlockEntity` make the selector appear in Tom's Storage crafting terminals, which are not vanilla crafting menus. |
 
-Both are **optional**. Without them, the selector works on vanilla crafting tables and inventories
-only — which is the majority of cases.
+Both are **optional**, and the two relationships are opposites: with Polymorph you get someone else's
+selector instead of this one, with Tom's Storage you get this one where it would otherwise be absent.
 
 ## Implementation notes
 
@@ -60,7 +60,7 @@ If you are reading the source, the interesting parts:
 | `ServerRecipePreferences` | Server-side storage of the session preferences, synced to clients. |
 | `RecipeSelectorScreenAdapter` / `RecipeSelectorScreens` | The result panel and its UI. |
 | `RecipeSelectNetwork` | Client/server packets. |
-| `PolymorphCompat` | The Polymorph bridge. |
+| `PolymorphCompat` | Detects Polymorph and suppresses this mod's button where Polymorph's own selector already appears. |
 
 ## What it does not do
 

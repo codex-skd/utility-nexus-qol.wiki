@@ -58,3 +58,7 @@ utility grab-bag, and it is not a dependency of anything else in the family.
 - [Configuration](Configuration] — the two config files and every option.
 - [Compatibility](Compatibility) — the three integrations, and the version quirk.
 - [Credits and License](Credits-and-License).
+
+---
+
+Utility Nexus QoL is by Stalking Dragons, released under the MIT License. Waystones, Polymorph and Tom's Storage retain full credit for their own work. Not affiliated with or endorsed by them.

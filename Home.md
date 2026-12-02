@@ -12,6 +12,7 @@ Issues: <https://github.com/codex-skd/utility-nexus-qol/issues>
 
 | Minecraft | Loader | Version | Java |
 | --- | --- | --- | --- |
+| 26.1.2 | NeoForge 26.1.2.78 | 0.0.0-beta.1 | 25 |
 | 1.21.1 | NeoForge 21.1.259 | 1.1.4 | 21 |
 
 ## At a glance
